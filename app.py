@@ -139,7 +139,7 @@ def get_qa_chain():
     
     Answer:
     """
-    model = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.3, api_key=get_api_key())
+    model = ChatGroq(model="openai/gpt-oss-120b", temperature=0.3, api_key=get_api_key())
     prompt = PromptTemplate(template=prompt_template, input_variables=["context", "question"])
     chain = load_qa_chain(llm=model, chain_type="stuff", prompt=prompt)
     return chain
